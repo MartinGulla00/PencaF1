@@ -1,0 +1,21 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0f0f0f;
+  color: white;
+}
+
+.f1-button {
+  background: #E10600;
+  border: none;
+  padding: 12px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.f1-card {
+  background: #1a1a1a;
+  padding: 30px;
+  border-radius: 8px;
+}
