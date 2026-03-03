@@ -24,7 +24,7 @@ export default function Dashboard() {
 
   const fetchMyPredictions = async () => {
     try {
-      const res = await fetch("http://localhost:8000/my-predictions", {
+      const res = await fetch("/api/my-predictions", {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`
         }
@@ -44,7 +44,7 @@ export default function Dashboard() {
     const token = localStorage.getItem("token")
 
     try {
-      const res = await fetch(`http://localhost:8000/predict/${raceId}`, {
+      const res = await fetch(`/api/predict/${raceId}`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -106,7 +106,7 @@ export default function Dashboard() {
   }, [nextRace])
 
   const fetchUser = async () => {
-    const res = await fetch("http://localhost:8000/me", {
+    const res = await fetch("/api/me", {
       headers: { Authorization: `Bearer ${token}` }
     })
     const data = await res.json()
@@ -114,14 +114,14 @@ export default function Dashboard() {
   }
 
   const fetchDrivers = async () => {
-    const res = await fetch("http://localhost:8000/drivers")
+    const res = await fetch("/api/drivers")
     const data = await res.json()
     setDrivers(data)
   }
 
   const fetchRaces = async () => {
     try {
-      const res = await fetch("http://localhost:8000/races/2026")
+      const res = await fetch("/api/races/2026")
       const data = await res.json()
 
       console.log("Carreras recibidas:", data)
@@ -154,7 +154,7 @@ export default function Dashboard() {
   }
 
   const fetchStandings = async () => {
-    const res = await fetch("http://localhost:8000/standings")
+    const res = await fetch("/api/standings")
     const data = await res.json()
     setStandings(data)
   }
@@ -166,7 +166,7 @@ export default function Dashboard() {
     if (hasPrediction) {
       try {
         const res = await fetch(
-          `http://localhost:8000/predict/${nextRace.id}`,
+          `/api/predict/${nextRace.id}`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -219,7 +219,7 @@ export default function Dashboard() {
 
     try {
       const res = await fetch(
-        `http://localhost:8000/predict/${nextRace.id}`,
+        `/api/predict/${nextRace.id}`,
         {
           method: method,
           headers: {
@@ -320,26 +320,26 @@ export default function Dashboard() {
                 </div>
 
                 <div style={styles.dropdownDivider}></div>
-                  <div style={{ ...styles.dropdownItem, fontWeight: "bold" }}>
-                    📜 Historial
-                  </div>
+                <div style={{ ...styles.dropdownItem, fontWeight: "bold" }}>
+                  📜 Historial
+                </div>
 
-                  {myPredictions.length === 0 ? (
-                    <div style={styles.dropdownItem}>
-                      Sin predicciones aún
-                    </div>
-                  ) : (
-                    myPredictions.slice(0, 5).map((p, index) => (
-                      <div key={index} style={styles.predictionItem}>
-                        <div style={{ fontWeight: "bold" }}>
-                          {p.race_name}
-                        </div>
-                        <div style={{ fontSize: "0.8rem", opacity: 0.7 }}>
-                          P1: {p.p1} | P2: {p.p2} | P3: {p.p3}
-                        </div>
+                {myPredictions.length === 0 ? (
+                  <div style={styles.dropdownItem}>
+                    Sin predicciones aún
+                  </div>
+                ) : (
+                  myPredictions.slice(0, 5).map((p, index) => (
+                    <div key={index} style={styles.predictionItem}>
+                      <div style={{ fontWeight: "bold" }}>
+                        {p.race_name}
                       </div>
-                    ))
-                  )}
+                      <div style={{ fontSize: "0.8rem", opacity: 0.7 }}>
+                        P1: {p.p1} | P2: {p.p2} | P3: {p.p3}
+                      </div>
+                    </div>
+                  ))
+                )}
 
                 <div
                   style={{ ...styles.dropdownItem, color: "#e10600", cursor: "pointer" }}
@@ -360,10 +360,10 @@ export default function Dashboard() {
         <div style={styles.card}>
           <h2>{nextRace.name}</h2>
           <p>{nextRace.date}</p>
-          <p style={{ marginTop: 10, color: "#e10600", fontWeight: "bold"}}> ⏳ {countdown}</p>
+          <p style={{ marginTop: 10, color: "#e10600", fontWeight: "bold" }}> ⏳ {countdown}</p>
           <button style={styles.button} onClick={openModal}>
-            {hasPrediction 
-              ? "Ver / Editar Predicción" 
+            {hasPrediction
+              ? "Ver / Editar Predicción"
               : "Hacer Predicción"
             }
           </button>
@@ -403,12 +403,12 @@ export default function Dashboard() {
           <div style={styles.podium}>
             {standings.slice(0, 3).map((s, index) => {
               const medal = index === 0 ? "🥇" :
-                            index === 1 ? "🥈" : "🥉"
+                index === 1 ? "🥈" : "🥉"
 
               const style =
                 index === 0 ? styles.podiumFirst :
-                index === 1 ? styles.podiumSecond :
-                              styles.podiumThird
+                  index === 1 ? styles.podiumSecond :
+                    styles.podiumThird
 
               return (
                 <div key={index} style={style}>
@@ -443,9 +443,9 @@ export default function Dashboard() {
             {renderSelect("Vuelta Rápida ⚡", "fastest_lap")}
 
             {nextRace?.has_sprint && (
-  <>          {renderSelect("Sprint P1 🥇", "sprint_p1")}
-              {renderSelect("Sprint P2 🥈", "sprint_p2")}
-              {renderSelect("Sprint P3 🥉", "sprint_p3")}
+              <>          {renderSelect("Sprint P1 🥇", "sprint_p1")}
+                {renderSelect("Sprint P2 🥈", "sprint_p2")}
+                {renderSelect("Sprint P3 🥉", "sprint_p3")}
               </>
             )}
 
