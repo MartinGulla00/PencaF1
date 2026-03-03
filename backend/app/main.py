@@ -1,3 +1,4 @@
+import os
 from fastapi import FastAPI, Depends, HTTPException
 from sqlalchemy.orm import Session
 from fastapi.middleware.cors import CORSMiddleware
@@ -15,7 +16,8 @@ app = FastAPI()
 def on_startup():
     Base.metadata.create_all(bind=engine)
 
-origins = ["http://localhost:5173"]
+frontend_url = os.getenv("FRONTEND_URL", "http://localhost:5173")
+origins = [frontend_url]
 
 app.add_middleware(
     CORSMiddleware,

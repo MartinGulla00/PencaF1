@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
+import { API_BASE } from "../config.js"
 
 export default function Dashboard() {
   const [user, setUser] = useState(null)
@@ -24,7 +25,7 @@ export default function Dashboard() {
 
   const fetchMyPredictions = async () => {
     try {
-      const res = await fetch("/api/my-predictions", {
+      const res = await fetch(`${API_BASE}/my-predictions`, {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`
         }
@@ -44,7 +45,7 @@ export default function Dashboard() {
     const token = localStorage.getItem("token")
 
     try {
-      const res = await fetch(`/api/predict/${raceId}`, {
+      const res = await fetch(`${API_BASE}/predict/${raceId}`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -106,7 +107,7 @@ export default function Dashboard() {
   }, [nextRace])
 
   const fetchUser = async () => {
-    const res = await fetch("/api/me", {
+    const res = await fetch(`${API_BASE}/me`, {
       headers: { Authorization: `Bearer ${token}` }
     })
     const data = await res.json()
@@ -114,14 +115,14 @@ export default function Dashboard() {
   }
 
   const fetchDrivers = async () => {
-    const res = await fetch("/api/drivers")
+    const res = await fetch(`${API_BASE}/drivers`)
     const data = await res.json()
     setDrivers(data)
   }
 
   const fetchRaces = async () => {
     try {
-      const res = await fetch("/api/races/2026")
+      const res = await fetch(`${API_BASE}/races/2026`)
       const data = await res.json()
 
       console.log("Carreras recibidas:", data)
@@ -154,7 +155,7 @@ export default function Dashboard() {
   }
 
   const fetchStandings = async () => {
-    const res = await fetch("/api/standings")
+    const res = await fetch(`${API_BASE}/standings`)
     const data = await res.json()
     setStandings(data)
   }
@@ -166,7 +167,7 @@ export default function Dashboard() {
     if (hasPrediction) {
       try {
         const res = await fetch(
-          `/api/predict/${nextRace.id}`,
+          `${API_BASE}/predict/${nextRace.id}`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -219,7 +220,7 @@ export default function Dashboard() {
 
     try {
       const res = await fetch(
-        `/api/predict/${nextRace.id}`,
+        `${API_BASE}/predict/${nextRace.id}`,
         {
           method: method,
           headers: {
